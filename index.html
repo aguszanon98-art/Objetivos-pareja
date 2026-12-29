@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F4EFE6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Nuestros Sueños — Juan & Sol</title>
+
+  <!-- Google Fonts: Instrument Serif + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            paper: '#F4EFE6',
+            ink: '#1E1B18',
+            muted: '#6B6258',
+            sage: '#5E8E8E',
+            sageLight: '#DCE9E9',
+            terra: '#C46D4E',
+            terraLight: '#F3DFD6',
+            sand: '#E8DFD1',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-paper: #F4EFE6;
+      --ink: #1E1B18;
+      --accent-sage: #5E8E8E;
+      --accent-terra: #C46D4E;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100dvh;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Textura analógica de grano de película (3%) */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Lienzo de Collage Fotográfico de Fondo */
+    #collage-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 20%, #FAF6EE 0%, #EFE7DA 60%, #E5DAC9 100%);
+      transition: filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .polaroid {
+      position: absolute;
+      background: #FCFBF8;
+      padding: 8px 8px 22px 8px;
+      border-radius: 2px;
+      box-shadow:
+        0 14px 30px -10px rgba(30, 27, 24, 0.22),
+        0 2px 6px rgba(30, 27, 24, 0.08);
+      border: 1px solid rgba(30, 27, 24, 0.06);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+      will-change: transform;
+    }
+
+    .polaroid-img-wrap {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #E7DFD3;
+      position: relative;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.02) saturate(0.95) sepia(0.05);
+      transition: opacity 0.4s ease;
+    }
+
+    /* Cinta Washi decorativa */
+    .washi-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 58px;
+      height: 18px;
+      background: rgba(226, 214, 193, 0.78);
+      border-left: 1px dashed rgba(30, 27, 24, 0.08);
+      border-right: 1px dashed rgba(30, 27, 24, 0.08);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      pointer-events: none;
+    }
+
+    /* Posiciones orgánicas Mobile-First + Desktop */
+    .p-1 { width: 44vw; max-width: 240px; aspect-ratio: 4/5; top: 2%; left: -3%; transform: rotate(-6deg); }
+    .p-2 { width: 42vw; max-width: 230px; aspect-ratio: 4/5; top: 4%; right: -4%; transform: rotate(5deg); }
+    .p-3 { width: 40vw; max-width: 215px; aspect-ratio: 3/4; top: 34%; left: -5%; transform: rotate(4deg); }
+    .p-4 { width: 45vw; max-width: 250px; aspect-ratio: 4/3; top: 37%; right: -3%; transform: rotate(-4deg); }
+    .p-5 { width: 38vw; max-width: 205px; aspect-ratio: 4/5; bottom: 8%; left: 2%; transform: rotate(-5deg); }
+    .p-6 { width: 38vw; max-width: 210px; aspect-ratio: 4/5; bottom: 4%; left: 32%; transform: rotate(2.5deg); }
+    .p-7 { width: 42vw; max-width: 225px; aspect-ratio: 4/5; bottom: 7%; right: -2%; transform: rotate(6deg); }
+
+    @media (min-width: 768px) {
+      .p-1 { top: 4%; left: 4%; }
+      .p-2 { top: 3%; right: 5%; }
+      .p-3 { top: 38%; left: 2%; }
+      .p-4 { top: 35%; right: 3%; }
+      .p-5 { bottom: 5%; left: 8%; }
+      .p-6 { bottom: 3%; left: 40%; }
+      .p-7 { bottom: 5%; right: 7%; }
+    }
+
+    /* Scrim cálido y respirable sobre el collage */
+    #collage-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(244, 239, 230, 0.56) 0%,
+        rgba(244, 239, 230, 0.44) 45%,
+        rgba(244, 239, 230, 0.62) 100%
+      );
+      backdrop-filter: blur(1.5px);
+      -webkit-backdrop-filter: blur(1.5px);
+      transition: opacity 0.5s ease, backdrop-filter 0.5s ease;
+    }
+
+    /* Modo "Ver Collage" limpio */
+    body.collage-mode #collage-scrim {
+      opacity: 0.08;
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+    }
+
+    body.collage-mode #app-shell {
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+    }
+
+    body.collage-mode #fab-add {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(20px);
+    }
+
+    /* Tarjetas editoriales translúcidas */
+    .editorial-card {
+      background: rgba(252, 249, 243, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(30, 27, 24, 0.09);
+      box-shadow: 0 12px 32px -12px rgba(30, 27, 24, 0.12);
+    }
+
+    .editorial-card-strong {
+      background: rgba(252, 249, 243, 0.91);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(30, 27, 24, 0.11);
+      box-shadow: 0 18px 40px -14px rgba(30, 27, 24, 0.15);
+    }
+
+    /* Bottom sheet */
+    .sheet-backdrop {
+      transition: opacity 0.3s ease;
+    }
+    .sheet-panel {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Canvas de celebración orgánica */
+    #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    /* Animación de entrada */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Drag & drop highlight */
+    body.drag-over::after {
+      content: "Soltá tus fotos para actualizar el collage";
+      position: fixed;
+      inset: 16px;
+      z-index: 90;
+      display: grid;
+      place-items: center;
+      background: rgba(244, 239, 230, 0.92);
+      border: 2px dashed #5E8E8E;
+      border-radius: 20px;
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-size: 2rem;
+      color: #1E1B18;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="selection:bg-sageLight selection:text-ink">
+
+  <!-- Capa 0: Collage Fotográfico Vivo -->
+  <div id="collage-stage" aria-hidden="true">
+    <div class="polaroid p-1" data-depth="0.018">
+      <div class="washi-tape"></div>
+      <div class="polaroid-img-wrap"><img id="photo-1" src="./fotos/foto1.jpg" alt="" /></div>
+    </div>
+    <div class="polaroid p-2" data-depth="0.026">
+      <div class="washi-tape" style="transform: translateX(-50%) rotate(4deg);"></div>
+      <div class="polaroid-img-wrap"><img id="photo-2" src="./fotos/foto2.jpg" alt="" /></div>
+    </div>
+    <div class="polaroid p-3" data-depth="0.014">
+      <div class="polaroid-img-wrap"><img id="photo-3" src="./fotos/foto3.jpg" alt="" /></div>
+    </div>
+    <div class="polaroid p-4" data-depth="0.022">
+      <div class="washi-tape" style="transform: translateX(-50%) rotate(-5deg);"></div>
+      <div class="polaroid-img-wrap"><img id="photo-4" src="./fotos/foto4.jpg" alt="" /></div>
+    </div>
+    <div class="polaroid p-5" data-depth="0.020">
+      <div class="washi-tape" style="transform: translateX(-50%) rotate(3deg);"></div>
+      <div class="polaroid-img-wrap"><img id="photo-5" src="./fotos/foto5.jpg" alt="" /></div>
+    </div>
+    <div class="polaroid p-6" data-depth="0.012">
+      <div class="polaroid-img-wrap"><img id="photo-6" src="./fotos/foto6.jpg" alt="" /></div>
+    </div>
+    <div class="polaroid p-7" data-depth="0.024">
+      <div class="washi-tape" style="transform: translateX(-50%) rotate(-2deg);"></div>
+      <div class="polaroid-img-wrap"><img id="photo-7" src="./fotos/foto7.jpg" alt="" /></div>
+    </div>
+  </div>
+
+  <!-- Capa 1: Scrim Cálido -->
+  <div id="collage-scrim" aria-hidden="true"></div>
+
+  <!-- Capa 40: Grano analógico -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Capa 60: Canvas de celebraciones -->
+  <canvas id="celebration-canvas"></canvas>
+
+  <!-- Barra superior flotante fija (siempre accesible incluso en modo Ver Collage) -->
+  <div class="fixed top-3 right-3 sm:top-5 sm:right-5 z-50 flex items-center gap-2">
+    <label for="photo-uploader" title="Cargar o cambiar fotos desde este dispositivo"
+      class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#FCF9F3]/90 hover:bg-[#FCF9F3] text-ink border border-ink/10 shadow-sm backdrop-blur-md transition">
+      <svg class="w-3.5 h-3.5 text-sage" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8.25V18a2.25 2.25 0 002.25 2.25h13.5A2.25 2.25 0 0021 18V8.25m-18 0V6a2.25 2.25 0 012.25-2.25h2.25l1.5-1.5h6l1.5 1.5h2.25A2.25 2.25 0 0121 6v2.25m-9 3a3 3 0 100 6 3 3 0 000-6z" />
+      </svg>
+      <span class="hidden sm:inline">Fotos</span>
+    </label>
+    <input id="photo-uploader" type="file" accept="image/*" multiple class="hidden" />
+
+    <button id="btn-toggle-collage" type="button"
+      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#FCF9F3]/90 hover:bg-[#FCF9F3] text-ink border border-ink/10 shadow-sm backdrop-blur-md transition">
+      <span id="collage-btn-label">Ver collage</span>
+    </button>
+  </div>
+
+  <!-- Contenido Principal -->
+  <main id="app-shell" class="relative z-10 max-w-2xl mx-auto px-4 pt-14 pb-28 sm:pt-16 transition-all duration-500">
+
+    <!-- 1. HEADER EMOCIONAL -->
+    <header class="editorial-card-strong rounded-3xl p-6 sm:p-8 mb-5 reveal">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-muted">
+            <span id="sync-dot" class="w-2 h-2 rounded-full bg-sage animate-pulse"></span>
+            <span id="sync-status">Conectando...</span>
+          </span>
+          <button id="btn-refresh" type="button" title="Actualizar desde Google Sheets"
+            class="p-1 rounded-full text-muted hover:text-ink hover:bg-ink/5 transition">
+            <svg id="refresh-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Selector de moneda + cotización -->
+        <div class="flex items-center gap-2">
+          <button id="btn-edit-rate" type="button"
+            class="text-[11px] font-mono text-muted hover:text-ink px-2 py-1 rounded-full border border-ink/10 bg-paper/70 transition"
+            title="Tocá para ajustar el tipo de cambio">
+            1 USD = $<span id="rate-label">1200</span>
+          </button>
+          <div class="inline-flex p-0.5 rounded-full bg-sand/90 border border-ink/10">
+            <button data-currency="USD" class="currency-btn px-3 py-1 rounded-full text-[11px] font-mono font-semibold transition">USD</button>
+            <button data-currency="ARS" class="currency-btn px-3 py-1 rounded-full text-[11px] font-mono font-semibold transition">ARS</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <p class="text-xs font-mono uppercase tracking-[0.22em] text-muted mb-1">Juan &amp; Sol — Bitácora Compartida</p>
+        <h1 class="font-serif italic text-4xl sm:text-5xl text-ink leading-[1.05]">Nuestros Sueños</h1>
+      </div>
+
+      <!-- Total Acumulado -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-4 border-t border-ink/10">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-muted font-medium mb-1">Total acumulado</p>
+          <div class="flex items-baseline gap-2">
+            <span id="total-amount" class="font-mono text-3xl sm:text-4xl font-semibold tracking-tight text-ink tabular-nums">$0</span>
+            <span id="total-currency-tag" class="font-mono text-xs text-muted uppercase">USD</span>
+          </div>
+          <p id="total-target-caption" class="text-xs font-mono text-muted mt-1 tabular-nums">de $20.000 objetivo global</p>
+        </div>
+
+        <div class="sm:text-right">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sageLight/80 text-ink border border-sage/20">
+            <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
+            <span id="global-percent" class="font-mono text-xs font-semibold tabular-nums">0%</span>
+            <span class="text-xs text-muted">del camino</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de horizonte global sutil -->
+      <div class="mt-4 h-1.5 w-full rounded-full bg-ink/10 overflow-hidden">
+        <div id="global-bar" class="h-full rounded-full bg-gradient-to-r from-sage to-terra transition-all duration-1000 ease-out" style="width: 0%"></div>
+      </div>
+
+      <!-- Micro-frase motivadora dinámica -->
+      <p id="emotional-quote" class="mt-4 font-serif italic text-xl sm:text-2xl text-ink/85 leading-snug">
+        “Cada pequeño paso construye el mapa de lo que viene.”
+      </p>
+    </header>
+
+    <!-- 2. MÓDULOS DE METAS (BENTO ASIMÉTRICO) -->
+    <section class="grid grid-cols-1 sm:grid-cols-12 gap-4 mb-6">
+
+      <!-- META 1: VIAJAR (Bloque Hero Editorial - 12 cols) -->
+      <article class="sm:col-span-12 editorial-card rounded-3xl p-5 sm:p-6 reveal" style="animation-delay: 80ms;">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-block text-[10px] font-mono uppercase tracking-[0.2em] text-sage font-semibold mb-1">01 // HORIZONTE</span>
+            <h2 class="font-serif italic text-3xl text-ink leading-none">Viajar</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="pct-Viajar" class="font-mono text-sm font-semibold text-sage tabular-nums">0%</span>
+            <button onclick="openTargetModal('Viajar')" title="Editar meta" class="p-1.5 rounded-full text-muted hover:text-ink hover:bg-ink/5 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Indicador tipo Boleto / Línea de Vuelo -->
+        <div class="relative py-4 my-1">
+          <div class="flex items-center justify-between text-[10px] font-mono text-muted mb-2 uppercase tracking-widest">
+            <span>COR</span>
+            <span class="text-ink/50">· · · ruta en curso · · ·</span>
+            <span>DESTINO</span>
+          </div>
+          <div class="relative h-7 flex items-center">
+            <div class="w-full border-t-2 border-dashed border-ink/20"></div>
+            <div id="bar-Viajar" class="absolute left-0 top-1/2 -translate-y-1/2 h-[3px] bg-sage rounded-full transition-all duration-1000" style="width: 0%"></div>
+            <div id="plane-Viajar" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 transition-all duration-1000" style="left: 0%">
+              <div class="w-7 h-7 rounded-full bg-paper border border-sage/40 shadow-sm flex items-center justify-center text-sage">
+                <svg class="w-3.5 h-3.5 rotate-45" fill="currentColor" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-end justify-between gap-2 pt-3 border-t border-ink/10">
+          <div>
+            <p id="saved-Viajar" class="font-mono text-xl font-semibold text-ink tabular-nums">$0</p>
+            <p id="rem-Viajar" class="text-xs font-mono text-muted tabular-nums">Faltan $0</p>
+          </div>
+          <p id="milestone-Viajar" class="text-xs bg-sageLight/70 text-ink px-3 py-1.5 rounded-full font-medium"></p>
+        </div>
+      </article>
+
+      <!-- META 2: AUTO (Bloque Circular / Odómetro - 7 cols) -->
+      <article class="sm:col-span-7 editorial-card rounded-3xl p-5 flex flex-col justify-between reveal" style="animation-delay: 150ms;">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-[10px] font-mono uppercase tracking-[0.2em] text-terra font-semibold mb-1">02 // RUTA</span>
+            <h2 class="font-serif italic text-3xl text-ink leading-none">Auto</h2>
+          </div>
+          <button onclick="openTargetModal('Auto')" title="Editar meta" class="p-1.5 rounded-full text-muted hover:text-ink hover:bg-ink/5 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z"/></svg>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-4 my-2">
+          <!-- Indicador circular mínimo -->
+          <div class="relative w-20 h-20 shrink-0">
+            <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+              <circle cx="40" cy="40" r="33" fill="none" stroke="rgba(30,27,24,0.1)" stroke-width="5" />
+              <circle id="ring-Auto" cx="40" cy="40" r="33" fill="none" stroke="#C46D4E" stroke-width="5"
+                stroke-linecap="round" stroke-dasharray="207.35" stroke-dashoffset="207.35"
+                style="transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1);" />
+            </svg>
+            <span id="pct-Auto" class="absolute inset-0 flex items-center justify-center font-mono text-sm font-semibold text-ink tabular-nums">0%</span>
+          </div>
+
+          <div class="min-w-0">
+            <p id="saved-Auto" class="font-mono text-xl font-semibold text-ink tabular-nums truncate">$0</p>
+            <p id="rem-Auto" class="text-xs font-mono text-muted tabular-nums">Faltan $0</p>
+          </div>
+        </div>
+
+        <p id="milestone-Auto" class="mt-3 text-xs bg-terraLight/80 text-ink px-3 py-1.5 rounded-full font-medium self-start"></p>
+      </article>
+
+      <!-- META 3: MUDANZA (Bloque Plano Arquitectónico - 5 cols) -->
+      <article class="sm:col-span-5 editorial-card rounded-3xl p-5 flex flex-col justify-between reveal" style="animation-delay: 220ms;">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-[10px] font-mono uppercase tracking-[0.2em] text-muted font-semibold mb-1">03 // HOGAR</span>
+            <h2 class="font-serif italic text-3xl text-ink leading-none">Mudanza</h2>
+          </div>
+          <button onclick="openTargetModal('Mudanza')" title="Editar meta" class="p-1.5 rounded-full text-muted hover:text-ink hover:bg-ink/5 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z"/></svg>
+          </button>
+        </div>
+
+        <!-- Indicador tipo plano arquitectónico (segmentos de ambiente) -->
+        <div class="my-2">
+          <div class="flex items-center justify-between text-[11px] font-mono text-muted mb-1.5">
+            <span>PLANO</span>
+            <span id="pct-Mudanza" class="font-semibold text-ink tabular-nums">0%</span>
+          </div>
+          <div class="grid grid-cols-10 gap-1 h-4 p-0.5 rounded-md border border-ink/15 bg-paper/60" id="plan-Mudanza">
+            <!-- 10 bloques generados por JS -->
+          </div>
+        </div>
+
+        <div class="mt-3">
+          <p id="saved-Mudanza" class="font-mono text-lg font-semibold text-ink tabular-nums">$0</p>
+          <p id="rem-Mudanza" class="text-xs font-mono text-muted tabular-nums mb-2">Faltan $0</p>
+          <p id="milestone-Mudanza" class="text-[11px] text-muted border-t border-ink/10 pt-2"></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. HISTORIAL DESPLEGABLE (BITÁCORA) -->
+    <section class="editorial-card rounded-3xl overflow-hidden reveal" style="animation-delay: 280ms;">
+      <button id="btn-toggle-log" type="button"
+        class="w-full px-5 sm:px-6 py-4 flex items-center justify-between text-left hover:bg-ink/[0.02] transition">
+        <div class="flex items-center gap-3">
+          <span class="font-serif italic text-2xl text-ink">Bitácora de aportes</span>
+          <span id="log-count" class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-sand text-muted tabular-nums">0</span>
+        </div>
+        <svg id="log-chevron" class="w-5 h-5 text-muted transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+        </svg>
+      </button>
+
+      <div id="log-panel" class="hidden border-t border-ink/10 px-5 sm:px-6 py-4">
+        <div id="log-list" class="space-y-3">
+          <!-- Renderizado dinámico -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 4. BOTÓN FLOTANTE (+ Sumar aporte) -->
+  <button id="fab-add" type="button"
+    class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-ink text-paper shadow-xl hover:bg-ink/90 active:scale-95 transition-all duration-300">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+    </svg>
+    <span class="text-sm font-medium tracking-wide">Sumar aporte</span>
+  </button>
+
+  <!-- BOTTOM SHEET: Registrar Aporte -->
+  <div id="sheet-modal" class="fixed inset-0 z-50 hidden">
+    <div id="sheet-backdrop" class="sheet-backdrop fixed inset-0 bg-ink/40 backdrop-blur-[2px] opacity-0"></div>
+    <div id="sheet-panel" class="sheet-panel fixed bottom-0 left-0 right-0 max-w-lg mx-auto bg-[#FCF9F3] rounded-t-[28px] p-6 pb-8 shadow-2xl border-t border-ink/10 translate-y-full">
+      <div class="w-10 h-1 rounded-full bg-ink/15 mx-auto mb-5"></div>
+
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-serif italic text-3xl text-ink">Nuevo aporte</h3>
+        <button id="btn-close-sheet" type="button" class="p-2 rounded-full text-muted hover:text-ink hover:bg-ink/5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="form-aporte" class="space-y-4">
+        <!-- Meta -->
+        <div>
+          <label class="block text-[11px] font-mono uppercase tracking-widest text-muted mb-2">Meta</label>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="meta" value="Viajar" class="peer hidden" checked />
+              <div class="py-2.5 text-center rounded-2xl border border-ink/15 text-sm font-medium text-muted peer-checked:bg-sage peer-checked:text-white peer-checked:border-sage transition">Viajar</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="meta" value="Auto" class="peer hidden" />
+              <div class="py-2.5 text-center rounded-2xl border border-ink/15 text-sm font-medium text-muted peer-checked:bg-terra peer-checked:text-white peer-checked:border-terra transition">Auto</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="meta" value="Mudanza" class="peer hidden" />
+              <div class="py-2.5 text-center rounded-2xl border border-ink/15 text-sm font-medium text-muted peer-checked:bg-ink peer-checked:text-paper peer-checked:border-ink transition">Mudanza</div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Quién aporta -->
+        <div>
+          <label class="block text-[11px] font-mono uppercase tracking-widest text-muted mb-2">Quién aporta</label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="quien" value="Juan" class="peer hidden" checked />
+              <div class="py-2.5 text-center rounded-2xl border border-ink/15 text-sm font-medium text-muted peer-checked:bg-ink peer-checked:text-paper peer-checked:border-ink transition">Juan</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="quien" value="Sol" class="peer hidden" />
+              <div class="py-2.5 text-center rounded-2xl border border-ink/15 text-sm font-medium text-muted peer-checked:bg-ink peer-checked:text-paper peer-checked:border-ink transition">Sol</div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Monto y Moneda -->
+        <div class="grid grid-cols-3 gap-2">
+          <div class="col-span-2">
+            <label for="input-monto" class="block text-[11px] font-mono uppercase tracking-widest text-muted mb-1.5">Monto</label>
+            <input id="input-monto" name="monto" type="number" step="any" min="1" required placeholder="150"
+              class="w-full px-4 py-3 rounded-2xl bg-paper border border-ink/15 font-mono text-lg text-ink focus:outline-none focus:border-sage tabular-nums" />
+          </div>
+          <div>
+            <label for="input-moneda" class="block text-[11px] font-mono uppercase tracking-widest text-muted mb-1.5">Moneda</label>
+            <select id="input-moneda" name="moneda"
+              class="w-full px-3 py-3 rounded-2xl bg-paper border border-ink/15 font-mono text-base text-ink focus:outline-none focus:border-sage">
+              <option value="USD">USD</option>
+              <option value="ARS">ARS</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Nota breve -->
+        <div>
+          <label for="input-nota" class="block text-[11px] font-mono uppercase tracking-widest text-muted mb-1.5">Nota breve (opcional)</label>
+          <input id="input-nota" name="nota" type="text" maxlength="80" placeholder="Ej: Ahorro de diciembre, aguinaldo..."
+            class="w-full px-4 py-3 rounded-2xl bg-paper border border-ink/15 text-sm text-ink focus:outline-none focus:border-sage" />
+        </div>
+
+        <button id="btn-submit-aporte" type="submit"
+          class="w-full py-3.5 rounded-2xl bg-ink text-paper font-medium text-sm tracking-wide hover:bg-ink/90 active:scale-[0.99] transition flex items-center justify-center gap-2">
+          <span>Guardar en nuestra bitácora</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast sutil -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-ink text-paper text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-all duration-300"></div>
+
+  <script>
+    // =========================================================
+    // CONFIGURACIÓN GOOGLE SHEETS (APPS SCRIPT)
+    // =========================================================
+    const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxgONNBpS89xSnBz7jheId64K0mp4TU9_LpIDOvRSKyG303Ux1a_8q5sf8itJaI9UN1/exec";
+
+    const DEFAULT_TARGETS_USD = {
+      Viajar: 4500,
+      Auto: 12000,
+      Mudanza: 3500
+    };
+
+    const DEMO_ENTRIES = [
+      { id: "demo-1", fecha: "2026-12-10", meta: "Viajar", quien: "Juan", monto: 450, moneda: "USD", nota: "Ahorro mensual" },
+      { id: "demo-2", fecha: "2026-12-14", meta: "Auto", quien: "Sol", monto: 300, moneda: "USD", nota: "Consultorio diciembre" },
+      { id: "demo-3", fecha: "2026-12-20", meta: "Mudanza", quien: "Juan", monto: 360000, moneda: "ARS", nota: "Fondo depto nuevo" },
+      { id: "demo-4", fecha: "2026-12-28", meta: "Viajar", quien: "Sol", monto: 250, moneda: "USD", nota: "Para los pasajes" }
+    ];
+
+    const state = {
+      currency: localStorage.getItem("ns_currency") || "USD",
+      usdRate: Number(localStorage.getItem("ns_usd_rate")) || 1200,
+      targets: JSON.parse(localStorage.getItem("ns_targets") || "null") || { ...DEFAULT_TARGETS_USD },
+      entries: JSON.parse(localStorage.getItem("ns_entries_cache") || "null") || [],
+      isRemoteConfigured: SHEET_WEBAPP_URL && !SHEET_WEBAPP_URL.includes("TU_URL_DE_APPS_SCRIPT"),
+      prevTotalDisplayed: 0
+    };
+
+    // =========================================================
+    // UTILIDADES DE FORMATO Y CONVERSIÓN
+    // =========================================================
+    function toUSD(monto, moneda) {
+      const val = Number(monto) || 0;
+      return moneda === "ARS" ? val / state.usdRate : val;
+    }
+
+    function fromUSD(usdVal) {
+      return state.currency === "ARS" ? usdVal * state.usdRate : usdVal;
+    }
+
+    function formatMoney(amount, currency = state.currency) {
+      const rounded = Math.round(amount);
+      return "$" + rounded.toLocaleString("es-AR");
+    }
+
+    function normalizeMeta(raw) {
+      const m = String(raw || "").trim().toLowerCase();
+      if (m.includes("viaj")) return "Viajar";
+      if (m.includes("aut")) return "Auto";
+      if (m.includes("mud") || m.includes("cas") || m.includes("dep")) return "Mudanza";
+      return "Viajar";
+    }
+
+    function getMotivationalQuote(pct) {
+      if (pct >= 100) return "“Lo logramos juntos. Hora de brindar por el próximo capítulo.”";
+      if (pct >= 75) return "“Ya casi estamos: cada aporte nos acerca a las llaves y al avión.”";
+      if (pct >= 50) return "“Mitad del camino recorrido. Lo que soñamos ya tiene forma real.”";
+      if (pct >= 25) return "“Ya tenemos el primer pasaje en el bolsillo. Sigamos con este ritmo.”";
+      if (pct > 0) return "“El viaje más lindo empieza con los primeros pasos compartidos.”";
+      return "“Nuestra bitácora está lista. Sumemos el primer aporte juntos.”";
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("opacity-0");
+      t.classList.add("opacity-100");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        t.classList.remove("opacity-100");
+        t.classList.add("opacity-0");
+      }, 2800);
+    }
+
+    function setSyncUI(statusText, mode = "ok") {
+      document.getElementById("sync-status").textContent = statusText;
+      const dot = document.getElementById("sync-dot");
+      dot.className = "w-2 h-2 rounded-full " + (
+        mode === "loading" ? "bg-terra animate-pulse" :
+        mode === "error" ? "bg-red-500" :
+        mode === "local" ? "bg-muted" : "bg-sage"
+      );
+    }
+
+    // =========================================================
+    // CONEXIÓN CON GOOGLE SHEETS
+    // =========================================================
+    async function fetchEntries() {
+      const icon = document.getElementById("refresh-icon");
+      icon.classList.add("animate-spin");
+
+      if (!state.isRemoteConfigured) {
+        if (!state.entries.length) state.entries = [...DEMO_ENTRIES];
+        setSyncUI("Modo local", "local");
+        icon.classList.remove("animate-spin");
+        renderAll();
+        return;
+      }
+
+      setSyncUI("Sincronizando...", "loading");
+      try {
+        const res = await fetch(SHEET_WEBAPP_URL, { method: "GET", cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          state.entries = data.map((row, idx) => ({
+            id: row.id || `r-${idx}`,
+            fecha: row.fecha || new Date().toISOString().slice(0, 10),
+            meta: normalizeMeta(row.meta),
+            quien: row.quien || "Juan",
+            monto: Number(row.monto) || 0,
+            moneda: (row.moneda || "USD").toUpperCase(),
+            nota: row.nota || ""
+          }));
+          localStorage.setItem("ns_entries_cache", JSON.stringify(state.entries));
+          setSyncUI("Sincronizado", "ok");
+        }
+      } catch (err) {
+        console.warn("Error leyendo Google Sheet:", err);
+        setSyncUI("Sin conexión (caché)", "error");
+        showToast("Usando datos guardados localmente");
+      } finally {
+        icon.classList.remove("animate-spin");
+        renderAll();
+      }
+    }
+
+    async function saveEntry(entry) {
+      // Actualización optimista inmediata
+      const prevGlobalPct = computeTotals().globalPct;
+      state.entries.push(entry);
+      localStorage.setItem("ns_entries_cache", JSON.stringify(state.entries));
+      renderAll();
+
+      const newGlobalPct = computeTotals().globalPct;
+      const crossedMilestone = [25, 50, 75, 100].some(m => prevGlobalPct < m && newGlobalPct >= m);
+      triggerCelebration(crossedMilestone ? 70 : 32);
+
+      if (!state.isRemoteConfigured) {
+        showToast("Guardado en modo local");
+        return;
+      }
+
+      setSyncUI("Guardando...", "loading");
+      try {
+        // text/plain evita el preflight CORS en Google Apps Script y envía JSON puro a e.postData.contents
+        const res = await fetch(SHEET_WEBAPP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(entry)
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        setSyncUI("Sincronizado", "ok");
+        showToast(crossedMilestone ? "¡Nuevo hito alcanzado! Guardado en Sheets" : "Aporte guardado en Google Sheets");
+      } catch (err) {
+        console.error("Error guardando en Sheet:", err);
+        setSyncUI("Error al guardar", "error");
+        showToast("Se guardó local, pero falló la sincronización");
+      }
+    }
+
+    // =========================================================
+    // CÁLCULOS Y RENDERIZADO
+    // =========================================================
+    function computeTotals() {
+      const byMetaUSD = { Viajar: 0, Auto: 0, Mudanza: 0 };
+      state.entries.forEach(e => {
+        const m = normalizeMeta(e.meta);
+        byMetaUSD[m] += toUSD(e.monto, e.moneda);
+      });
+      const totalUSD = byMetaUSD.Viajar + byMetaUSD.Auto + byMetaUSD.Mudanza;
+      const targetTotalUSD = state.targets.Viajar + state.targets.Auto + state.targets.Mudanza;
+      const globalPct = targetTotalUSD > 0 ? Math.min(100, (totalUSD / targetTotalUSD) * 100) : 0;
+      return { byMetaUSD, totalUSD, targetTotalUSD, globalPct };
+    }
+
+    function animateCountUp(el, fromVal, toVal) {
+      const start = performance.now();
+      const duration = 650;
+      function tick(now) {
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const current = fromVal + (toVal - fromVal) * eased;
+        el.textContent = formatMoney(current);
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function renderAll() {
+      const { byMetaUSD, totalUSD, targetTotalUSD, globalPct } = computeTotals();
+
+      // Botones de moneda
+      document.querySelectorAll(".currency-btn").forEach(btn => {
+        const active = btn.dataset.currency === state.currency;
+        btn.className = "currency-btn px-3 py-1 rounded-full text-[11px] font-mono font-semibold transition " +
+          (active ? "bg-ink text-paper shadow-sm" : "text-muted hover:text-ink");
+      });
+      document.getElementById("rate-label").textContent = state.usdRate.toLocaleString("es-AR");
+
+      // Header total
+      const displayTotal = fromUSD(totalUSD);
+      animateCountUp(document.getElementById("total-amount"), state.prevTotalDisplayed, displayTotal);
+      state.prevTotalDisplayed = displayTotal;
+
+      document.getElementById("total-currency-tag").textContent = state.currency;
+      document.getElementById("total-target-caption").textContent = `de ${formatMoney(fromUSD(targetTotalUSD))} objetivo global`;
+      document.getElementById("global-percent").textContent = `${Math.round(globalPct)}%`;
+      document.getElementById("global-bar").style.width = `${globalPct}%`;
+      document.getElementById("emotional-quote").textContent = getMotivationalQuote(globalPct);
+
+      // Renderizar cada meta
+      ["Viajar", "Auto", "Mudanza"].forEach(meta => {
+        const savedUSD = byMetaUSD[meta];
+        const targetUSD = state.targets[meta];
+        const pct = targetUSD > 0 ? Math.min(100, (savedUSD / targetUSD) * 100) : 0;
+        const remUSD = Math.max(0, targetUSD - savedUSD);
+
+        document.getElementById(`pct-${meta}`).textContent = `${Math.round(pct)}%`;
+        document.getElementById(`saved-${meta}`).textContent = formatMoney(fromUSD(savedUSD));
+        document.getElementById(`rem-${meta}`).textContent = remUSD > 0
+          ? `Faltan ${formatMoney(fromUSD(remUSD))}`
+          : "¡Meta alcanzada!";
+
+        // Próximo hito de 10%
+        const nextStepPct = Math.min(100, (Math.floor(pct / 10) + 1) * 10);
+        const neededForNextUSD = Math.max(0, (targetUSD * (nextStepPct / 100)) - savedUSD);
+        document.getElementById(`milestone-${meta}`).textContent = pct >= 100
+          ? "Objetivo completo"
+          : `Faltan ${formatMoney(fromUSD(neededForNextUSD))} para el ${nextStepPct}%`;
+
+        // Indicadores no convencionales
+        if (meta === "Viajar") {
+          document.getElementById("bar-Viajar").style.width = `${pct}%`;
+          document.getElementById("plane-Viajar").style.left = `${pct}%`;
+        } else if (meta === "Auto") {
+          const circumference = 207.35;
+          const offset = circumference - (pct / 100) * circumference;
+          document.getElementById("ring-Auto").style.strokeDashoffset = offset;
+        } else if (meta === "Mudanza") {
+          const plan = document.getElementById("plan-Mudanza");
+          plan.innerHTML = "";
+          const filledBlocks = Math.round(pct / 10);
+          for (let i = 0; i < 10; i++) {
+            const cell = document.createElement("div");
+            cell.className = "rounded-[2px] transition-all duration-700 " +
+              (i < filledBlocks ? "bg-ink" : "bg-ink/10");
+            plan.appendChild(cell);
+          }
+        }
+      });
+
+      renderLog();
+    }
+
+    function renderLog() {
+      const list = document.getElementById("log-list");
+      document.getElementById("log-count").textContent = state.entries.length;
+
+      if (!state.entries.length) {
+        list.innerHTML = `<p class="text-sm text-muted italic py-2">Todavía no hay aportes registrados.</p>`;
+        return;
+      }
+
+      const sorted = [...state.entries].reverse().slice(0, 30);
+      list.innerHTML = sorted.map(e => {
+        const badgeColor = e.meta === "Viajar" ? "bg-sageLight text-ink" :
+                           e.meta === "Auto" ? "bg-terraLight text-ink" : "bg-sand text-ink";
+        return `
+          <div class="flex items-start justify-between gap-3 pb-3 border-b border-ink/8 last:border-0 last:pb-0">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 mb-0.5">
+                <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full ${badgeColor}">${e.meta}</span>
+                <span class="text-xs font-medium text-ink">${e.quien}</span>
+                <span class="text-[11px] font-mono text-muted">${e.fecha}</span>
+              </div>
+              ${e.nota ? `<p class="text-xs text-muted truncate">${escapeHtml(e.nota)}</p>` : ""}
+            </div>
+            <div class="text-right shrink-0">
+              <span class="font-mono text-sm font-semibold text-ink tabular-nums">+${formatMoney(e.monto, e.moneda)}</span>
+              <span class="block font-mono text-[10px] text-muted">${e.moneda}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
+    }
+
+    // =========================================================
+    // EDITAR METAS Y TIPO DE CAMBIO
+    // =========================================================
+    window.openTargetModal = function(meta) {
+      const current = state.targets[meta];
+      const input = prompt(`Objetivo para ${meta} (en USD):`, current);
+      if (input === null) return;
+      const num = Number(input);
+      if (!isNaN(num) && num > 0) {
+        state.targets[meta] = num;
+        localStorage.setItem("ns_targets", JSON.stringify(state.targets));
+        renderAll();
+        showToast(`Meta de ${meta} actualizada`);
+      }
+    };
+
+    document.getElementById("btn-edit-rate").addEventListener("click", () => {
+      const input = prompt("Cotización de referencia (ARS por 1 USD):", state.usdRate);
+      if (input === null) return;
+      const num = Number(input);
+      if (!isNaN(num) && num > 0) {
+        state.usdRate = num;
+        localStorage.setItem("ns_usd_rate", String(num));
+        renderAll();
+        showToast("Tipo de cambio actualizado");
+      }
+    });
+
+    // =========================================================
+    // BOTTOM SHEET & FORMULARIO
+    // =========================================================
+    const sheetModal = document.getElementById("sheet-modal");
+    const sheetBackdrop = document.getElementById("sheet-backdrop");
+    const sheetPanel = document.getElementById("sheet-panel");
+
+    function openSheet() {
+      sheetModal.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        sheetBackdrop.classList.remove("opacity-0");
+        sheetPanel.classList.remove("translate-y-full");
+      });
+      setTimeout(() => document.getElementById("input-monto").focus(), 250);
+    }
+
+    function closeSheet() {
+      sheetBackdrop.classList.add("opacity-0");
+      sheetPanel.classList.add("translate-y-full");
+      setTimeout(() => sheetModal.classList.add("hidden"), 350);
+    }
+
+    document.getElementById("fab-add").addEventListener("click", openSheet);
+    document.getElementById("btn-close-sheet").addEventListener("click", closeSheet);
+    sheetBackdrop.addEventListener("click", closeSheet);
+
+    document.getElementById("form-aporte").addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const fd = new FormData(ev.target);
+      const monto = Number(fd.get("monto"));
+      if (!monto || monto <= 0) return;
+
+      const entry = {
+        id: "local-" + Date.now(),
+        fecha: new Date().toISOString().slice(0, 10),
+        meta: fd.get("meta"),
+        quien: fd.get("quien"),
+        monto,
+        moneda: fd.get("moneda"),
+        nota: String(fd.get("nota") || "").trim()
+      };
+
+      ev.target.reset();
+      closeSheet();
+      await saveEntry(entry);
+    });
+
+    // =========================================================
+    // CONTROLES UI (MONEDA, BITÁCORA, VER COLLAGE, REFRESH)
+    // =========================================================
+    document.querySelectorAll(".currency-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.currency = btn.dataset.currency;
+        localStorage.setItem("ns_currency", state.currency);
+        renderAll();
+      });
+    });
+
+    document.getElementById("btn-toggle-log").addEventListener("click", () => {
+      const panel = document.getElementById("log-panel");
+      const chev = document.getElementById("log-chevron");
+      panel.classList.toggle("hidden");
+      chev.classList.toggle("rotate-180");
+    });
+
+    document.getElementById("btn-toggle-collage").addEventListener("click", () => {
+      const active = document.body.classList.toggle("collage-mode");
+      document.getElementById("collage-btn-label").textContent = active ? "Volver a metas" : "Ver collage";
+    });
+
+    document.getElementById("btn-refresh").addEventListener("click", fetchEntries);
+
+    // =========================================================
+    // COLLAGE: INDEXEDDB + DRAG & DROP + PARALLAX SUAVE
+    // =========================================================
+    const DB_NAME = "nuestros_suenos_photos";
+    const STORE_NAME = "photos";
+
+    function openPhotoDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore(STORE_NAME);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadStoredPhotos() {
+      try {
+        const db = await openPhotoDB();
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const store = tx.objectStore(STORE_NAME);
+        for (let i = 1; i <= 7; i++) {
+          const req = store.get(`photo-${i}`);
+          req.onsuccess = () => {
+            if (req.result) {
+              document.getElementById(`photo-${i}`).src = req.result;
+            }
+          };
+        }
+      } catch (e) {
+        console.warn("IndexedDB no disponible:", e);
+      }
+    }
+
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 900;
+            let w = img.width, h = img.height;
+            if (w > h && w > maxDim) { h = (h * maxDim) / w; w = maxDim; }
+            else if (h > maxDim) { w = (w * maxDim) / h; h = maxDim; }
+            const c = document.createElement("canvas");
+            c.width = w; c.height = h;
+            c.getContext("2d").drawImage(img, 0, 0, w, h);
+            resolve(c.toDataURL("image/jpeg", 0.82));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleFiles(fileList) {
+      const files = Array.from(fileList).filter(f => f.type.startsWith("image/")).slice(0, 7);
+      if (!files.length) return;
+      const db = await openPhotoDB();
+      for (let i = 0; i < files.length; i++) {
+        const dataUrl = await compressImage(files[i]);
+        document.getElementById(`photo-${i + 1}`).src = dataUrl;
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).put(dataUrl, `photo-${i + 1}`);
+      }
+      showToast(`${files.length} foto${files.length > 1 ? "s" : ""} cargada${files.length > 1 ? "s" : ""} en el collage`);
+    }
+
+    document.getElementById("photo-uploader").addEventListener("change", (e) => handleFiles(e.target.files));
+
+    window.addEventListener("dragover", (e) => { e.preventDefault(); document.body.classList.add("drag-over"); });
+    window.addEventListener("dragleave", (e) => { if (e.relatedTarget === null) document.body.classList.remove("drag-over"); });
+    window.addEventListener("drop", (e) => {
+      e.preventDefault();
+      document.body.classList.remove("drag-over");
+      handleFiles(e.dataTransfer.files);
+    });
+
+    // Parallax sutil con puntero y scroll
+    const polaroids = Array.from(document.querySelectorAll(".polaroid"));
+    const baseTransforms = polaroids.map(el => getComputedStyle(el).transform);
+    let targetX = 0, targetY = 0, curX = 0, curY = 0;
+
+    window.addEventListener("pointermove", (e) => {
+      targetX = (e.clientX / window.innerWidth - 0.5) * 24;
+      targetY = (e.clientY / window.innerHeight - 0.5) * 24;
+    }, { passive: true });
+
+    function animateParallax() {
+      curX += (targetX - curX) * 0.06;
+      curY += (targetY - curY) * 0.06;
+      const scrollShift = window.scrollY * 0.04;
+      polaroids.forEach((el, i) => {
+        const d = Number(el.dataset.depth) * 40;
+        el.style.translate = `${curX * d}px ${(curY * d) - (scrollShift * (i % 2 === 0 ? 1 : 0.6))}px`;
+      });
+      requestAnimationFrame(animateParallax);
+    }
+
+    // =========================================================
+    // CELEBRACIÓN ORGÁNICA EN CANVAS (PARTÍCULAS CÁLIDAS)
+    // =========================================================
+    const cCanvas = document.getElementById("celebration-canvas");
+    const cCtx = cCanvas.getContext("2d");
+    let particles = [];
+    let animRunning = false;
+
+    function resizeCelebration() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cCanvas.width = window.innerWidth * dpr;
+      cCanvas.height = window.innerHeight * dpr;
+      cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeCelebration);
+    resizeCelebration();
+
+    function triggerCelebration(count = 36) {
+      const colors = ["#5E8E8E", "#C46D4E", "#D9A86C", "#8AB8B8", "#E6C79C"];
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight * 0.45;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const speed = 1.6 + Math.random() * 4.2;
+        particles.push({
+          x: cx + (Math.random() - 0.5) * 40,
+          y: cy + (Math.random() - 0.5) * 40,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          r: 2.5 + Math.random() * 4.5,
+          alpha: 1,
+          decay: 0.012 + Math.random() * 0.012,
+          color: colors[i % colors.length],
+          ring: i % 5 === 0
+        });
+      }
+      if (!animRunning) {
+        animRunning = true;
+        requestAnimationFrame(loopCelebration);
+      }
+    }
+
+    function loopCelebration() {
+      cCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      particles = particles.filter(p => p.alpha > 0.02);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.045;
+        p.vx *= 0.985;
+        p.alpha -= p.decay;
+        cCtx.save();
+        cCtx.globalAlpha = Math.max(0, p.alpha);
+        if (p.ring) {
+          cCtx.strokeStyle = p.color;
+          cCtx.lineWidth = 1.5;
+          cCtx.beginPath();
+          cCtx.arc(p.x, p.y, p.r * 1.6, 0, Math.PI * 2);
+          cCtx.stroke();
+        } else {
+          cCtx.fillStyle = p.color;
+          cCtx.beginPath();
+          cCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          cCtx.fill();
+        }
+        cCtx.restore();
+      });
+
+      if (particles.length > 0) {
+        requestAnimationFrame(loopCelebration);
+      } else {
+        animRunning = false;
+        cCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }
+    }
+
+    // =========================================================
+    // INICIALIZACIÓN
+    // =========================================================
+    loadStoredPhotos();
+    animateParallax();
+    fetchEntries();
+  </script>
+</body>
+</html>
