@@ -126,22 +126,22 @@
       pointer-events: none;
     }
 
-    .p-1 { width: 44vw; max-width: 240px; aspect-ratio: 4/5; top: 2%; left: -3%; transform: rotate(-6deg); }
-    .p-2 { width: 42vw; max-width: 230px; aspect-ratio: 4/5; top: 4%; right: -4%; transform: rotate(5deg); }
-    .p-3 { width: 40vw; max-width: 215px; aspect-ratio: 3/4; top: 34%; left: -5%; transform: rotate(4deg); }
-    .p-4 { width: 45vw; max-width: 250px; aspect-ratio: 4/3; top: 37%; right: -3%; transform: rotate(-4deg); }
-    .p-5 { width: 38vw; max-width: 205px; aspect-ratio: 4/5; bottom: 8%; left: 2%; transform: rotate(-5deg); }
-    .p-6 { width: 38vw; max-width: 210px; aspect-ratio: 4/5; bottom: 4%; left: 32%; transform: rotate(2.5deg); }
-    .p-7 { width: 42vw; max-width: 225px; aspect-ratio: 4/5; bottom: 7%; right: -2%; transform: rotate(6deg); }
+    .pol-1 { width: 44vw; max-width: 240px; aspect-ratio: 4/5; top: 2%; left: -3%; transform: rotate(-6deg); }
+    .pol-2 { width: 42vw; max-width: 230px; aspect-ratio: 4/5; top: 4%; right: -4%; transform: rotate(5deg); }
+    .pol-3 { width: 40vw; max-width: 215px; aspect-ratio: 3/4; top: 34%; left: -5%; transform: rotate(4deg); }
+    .pol-4 { width: 45vw; max-width: 250px; aspect-ratio: 4/3; top: 37%; right: -3%; transform: rotate(-4deg); }
+    .pol-5 { width: 38vw; max-width: 205px; aspect-ratio: 4/5; bottom: 8%; left: 2%; transform: rotate(-5deg); }
+    .pol-6 { width: 38vw; max-width: 210px; aspect-ratio: 4/5; bottom: 4%; left: 32%; transform: rotate(2.5deg); }
+    .pol-7 { width: 42vw; max-width: 225px; aspect-ratio: 4/5; bottom: 7%; right: -2%; transform: rotate(6deg); }
 
     @media (min-width: 768px) {
-      .p-1 { top: 4%; left: 4%; }
-      .p-2 { top: 3%; right: 5%; }
-      .p-3 { top: 38%; left: 2%; }
-      .p-4 { top: 35%; right: 3%; }
-      .p-5 { bottom: 5%; left: 8%; }
-      .p-6 { bottom: 3%; left: 40%; }
-      .p-7 { bottom: 5%; right: 7%; }
+      .pol-1 { top: 4%; left: 4%; }
+      .pol-2 { top: 3%; right: 5%; }
+      .pol-3 { top: 38%; left: 2%; }
+      .pol-4 { top: 35%; right: 3%; }
+      .pol-5 { bottom: 5%; left: 8%; }
+      .pol-6 { bottom: 3%; left: 40%; }
+      .pol-7 { bottom: 5%; right: 7%; }
     }
 
     #collage-scrim {
@@ -237,29 +237,29 @@
 <body class="selection:bg-sageLight selection:text-ink">
 
   <div id="collage-stage" aria-hidden="true">
-    <div class="polaroid p-1" data-depth="0.018">
+    <div class="polaroid pol-1" data-depth="0.018">
       <div class="washi-tape"></div>
       <div class="polaroid-img-wrap"><img id="photo-1" src="./fotos/foto1.jpg" alt="" /></div>
     </div>
-    <div class="polaroid p-2" data-depth="0.026">
+    <div class="polaroid pol-2" data-depth="0.026">
       <div class="washi-tape" style="transform: translateX(-50%) rotate(4deg);"></div>
       <div class="polaroid-img-wrap"><img id="photo-2" src="./fotos/foto2.jpg" alt="" /></div>
     </div>
-    <div class="polaroid p-3" data-depth="0.014">
+    <div class="polaroid pol-3" data-depth="0.014">
       <div class="polaroid-img-wrap"><img id="photo-3" src="./fotos/foto3.jpg" alt="" /></div>
     </div>
-    <div class="polaroid p-4" data-depth="0.022">
+    <div class="polaroid pol-4" data-depth="0.022">
       <div class="washi-tape" style="transform: translateX(-50%) rotate(-5deg);"></div>
       <div class="polaroid-img-wrap"><img id="photo-4" src="./fotos/foto4.jpg" alt="" /></div>
     </div>
-    <div class="polaroid p-5" data-depth="0.020">
+    <div class="polaroid pol-5" data-depth="0.020">
       <div class="washi-tape" style="transform: translateX(-50%) rotate(3deg);"></div>
       <div class="polaroid-img-wrap"><img id="photo-5" src="./fotos/foto5.jpg" alt="" /></div>
     </div>
-    <div class="polaroid p-6" data-depth="0.012">
+    <div class="polaroid pol-6" data-depth="0.012">
       <div class="polaroid-img-wrap"><img id="photo-6" src="./fotos/foto6.jpg" alt="" /></div>
     </div>
-    <div class="polaroid p-7" data-depth="0.024">
+    <div class="polaroid pol-7" data-depth="0.024">
       <div class="washi-tape" style="transform: translateX(-50%) rotate(-2deg);"></div>
       <div class="polaroid-img-wrap"><img id="photo-7" src="./fotos/foto7.jpg" alt="" /></div>
     </div>
@@ -639,7 +639,7 @@
 
       setSyncUI("Sincronizando...", "loading");
       try {
-        const res = await fetch(SHEET_WEBAPP_URL, { method: "GET", cache: "no-store" });
+        const res = await fetch(SHEET_WEBAPP_URL + "?t=" + Date.now());
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
         if (Array.isArray(data)) {
