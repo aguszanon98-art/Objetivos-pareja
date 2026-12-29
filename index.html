@@ -8,12 +8,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Nuestros Sueños — Juan & Sol</title>
 
-  <!-- Google Fonts: Instrument Serif + Plus Jakarta Sans + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -66,7 +64,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Textura analógica de grano de película (3%) */
     .film-grain {
       position: fixed;
       inset: 0;
@@ -76,7 +73,6 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    /* Lienzo de Collage Fotográfico de Fondo */
     #collage-stage {
       position: fixed;
       inset: 0;
@@ -116,7 +112,6 @@
       transition: opacity 0.4s ease;
     }
 
-    /* Cinta Washi decorativa */
     .washi-tape {
       position: absolute;
       top: -10px;
@@ -131,7 +126,6 @@
       pointer-events: none;
     }
 
-    /* Posiciones orgánicas Mobile-First + Desktop */
     .p-1 { width: 44vw; max-width: 240px; aspect-ratio: 4/5; top: 2%; left: -3%; transform: rotate(-6deg); }
     .p-2 { width: 42vw; max-width: 230px; aspect-ratio: 4/5; top: 4%; right: -4%; transform: rotate(5deg); }
     .p-3 { width: 40vw; max-width: 215px; aspect-ratio: 3/4; top: 34%; left: -5%; transform: rotate(4deg); }
@@ -150,7 +144,6 @@
       .p-7 { bottom: 5%; right: 7%; }
     }
 
-    /* Scrim cálido y respirable sobre el collage */
     #collage-scrim {
       position: fixed;
       inset: 0;
@@ -167,7 +160,6 @@
       transition: opacity 0.5s ease, backdrop-filter 0.5s ease;
     }
 
-    /* Modo "Ver Collage" limpio */
     body.collage-mode #collage-scrim {
       opacity: 0.08;
       backdrop-filter: blur(0px);
@@ -186,7 +178,6 @@
       transform: translateY(20px);
     }
 
-    /* Tarjetas editoriales translúcidas */
     .editorial-card {
       background: rgba(252, 249, 243, 0.84);
       backdrop-filter: blur(14px);
@@ -203,7 +194,6 @@
       box-shadow: 0 18px 40px -14px rgba(30, 27, 24, 0.15);
     }
 
-    /* Bottom sheet */
     .sheet-backdrop {
       transition: opacity 0.3s ease;
     }
@@ -211,7 +201,6 @@
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Canvas de celebración orgánica */
     #celebration-canvas {
       position: fixed;
       inset: 0;
@@ -219,7 +208,6 @@
       pointer-events: none;
     }
 
-    /* Animación de entrada */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
@@ -228,7 +216,6 @@
       animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Drag & drop highlight */
     body.drag-over::after {
       content: "Soltá tus fotos para actualizar el collage";
       position: fixed;
@@ -249,7 +236,6 @@
 </head>
 <body class="selection:bg-sageLight selection:text-ink">
 
-  <!-- Capa 0: Collage Fotográfico Vivo -->
   <div id="collage-stage" aria-hidden="true">
     <div class="polaroid p-1" data-depth="0.018">
       <div class="washi-tape"></div>
@@ -279,16 +265,10 @@
     </div>
   </div>
 
-  <!-- Capa 1: Scrim Cálido -->
   <div id="collage-scrim" aria-hidden="true"></div>
-
-  <!-- Capa 40: Grano analógico -->
   <div class="film-grain" aria-hidden="true"></div>
-
-  <!-- Capa 60: Canvas de celebraciones -->
   <canvas id="celebration-canvas"></canvas>
 
-  <!-- Barra superior flotante fija (siempre accesible incluso en modo Ver Collage) -->
   <div class="fixed top-3 right-3 sm:top-5 sm:right-5 z-50 flex items-center gap-2">
     <label for="photo-uploader" title="Cargar o cambiar fotos desde este dispositivo"
       class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#FCF9F3]/90 hover:bg-[#FCF9F3] text-ink border border-ink/10 shadow-sm backdrop-blur-md transition">
@@ -305,10 +285,8 @@
     </button>
   </div>
 
-  <!-- Contenido Principal -->
   <main id="app-shell" class="relative z-10 max-w-2xl mx-auto px-4 pt-14 pb-28 sm:pt-16 transition-all duration-500">
 
-    <!-- 1. HEADER EMOCIONAL -->
     <header class="editorial-card-strong rounded-3xl p-6 sm:p-8 mb-5 reveal">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
         <div class="flex items-center gap-2">
@@ -324,7 +302,6 @@
           </button>
         </div>
 
-        <!-- Selector de moneda + cotización -->
         <div class="flex items-center gap-2">
           <button id="btn-edit-rate" type="button"
             class="text-[11px] font-mono text-muted hover:text-ink px-2 py-1 rounded-full border border-ink/10 bg-paper/70 transition"
@@ -343,7 +320,6 @@
         <h1 class="font-serif italic text-4xl sm:text-5xl text-ink leading-[1.05]">Nuestros Sueños</h1>
       </div>
 
-      <!-- Total Acumulado -->
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-4 border-t border-ink/10">
         <div>
           <p class="text-xs uppercase tracking-widest text-muted font-medium mb-1">Total acumulado</p>
@@ -363,21 +339,17 @@
         </div>
       </div>
 
-      <!-- Barra de horizonte global sutil -->
       <div class="mt-4 h-1.5 w-full rounded-full bg-ink/10 overflow-hidden">
         <div id="global-bar" class="h-full rounded-full bg-gradient-to-r from-sage to-terra transition-all duration-1000 ease-out" style="width: 0%"></div>
       </div>
 
-      <!-- Micro-frase motivadora dinámica -->
       <p id="emotional-quote" class="mt-4 font-serif italic text-xl sm:text-2xl text-ink/85 leading-snug">
         “Cada pequeño paso construye el mapa de lo que viene.”
       </p>
     </header>
 
-    <!-- 2. MÓDULOS DE METAS (BENTO ASIMÉTRICO) -->
     <section class="grid grid-cols-1 sm:grid-cols-12 gap-4 mb-6">
 
-      <!-- META 1: VIAJAR (Bloque Hero Editorial - 12 cols) -->
       <article class="sm:col-span-12 editorial-card rounded-3xl p-5 sm:p-6 reveal" style="animation-delay: 80ms;">
         <div class="flex items-start justify-between gap-3 mb-4">
           <div>
@@ -392,7 +364,6 @@
           </div>
         </div>
 
-        <!-- Indicador tipo Boleto / Línea de Vuelo -->
         <div class="relative py-4 my-1">
           <div class="flex items-center justify-between text-[10px] font-mono text-muted mb-2 uppercase tracking-widest">
             <span>COR</span>
@@ -419,7 +390,6 @@
         </div>
       </article>
 
-      <!-- META 2: AUTO (Bloque Circular / Odómetro - 7 cols) -->
       <article class="sm:col-span-7 editorial-card rounded-3xl p-5 flex flex-col justify-between reveal" style="animation-delay: 150ms;">
         <div class="flex items-start justify-between gap-2 mb-3">
           <div>
@@ -432,7 +402,6 @@
         </div>
 
         <div class="flex items-center gap-4 my-2">
-          <!-- Indicador circular mínimo -->
           <div class="relative w-20 h-20 shrink-0">
             <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
               <circle cx="40" cy="40" r="33" fill="none" stroke="rgba(30,27,24,0.1)" stroke-width="5" />
@@ -452,7 +421,6 @@
         <p id="milestone-Auto" class="mt-3 text-xs bg-terraLight/80 text-ink px-3 py-1.5 rounded-full font-medium self-start"></p>
       </article>
 
-      <!-- META 3: MUDANZA (Bloque Plano Arquitectónico - 5 cols) -->
       <article class="sm:col-span-5 editorial-card rounded-3xl p-5 flex flex-col justify-between reveal" style="animation-delay: 220ms;">
         <div class="flex items-start justify-between gap-2 mb-3">
           <div>
@@ -464,15 +432,12 @@
           </button>
         </div>
 
-        <!-- Indicador tipo plano arquitectónico (segmentos de ambiente) -->
         <div class="my-2">
           <div class="flex items-center justify-between text-[11px] font-mono text-muted mb-1.5">
             <span>PLANO</span>
             <span id="pct-Mudanza" class="font-semibold text-ink tabular-nums">0%</span>
           </div>
-          <div class="grid grid-cols-10 gap-1 h-4 p-0.5 rounded-md border border-ink/15 bg-paper/60" id="plan-Mudanza">
-            <!-- 10 bloques generados por JS -->
-          </div>
+          <div class="grid grid-cols-10 gap-1 h-4 p-0.5 rounded-md border border-ink/15 bg-paper/60" id="plan-Mudanza"></div>
         </div>
 
         <div class="mt-3">
@@ -483,7 +448,6 @@
       </article>
     </section>
 
-    <!-- 3. HISTORIAL DESPLEGABLE (BITÁCORA) -->
     <section class="editorial-card rounded-3xl overflow-hidden reveal" style="animation-delay: 280ms;">
       <button id="btn-toggle-log" type="button"
         class="w-full px-5 sm:px-6 py-4 flex items-center justify-between text-left hover:bg-ink/[0.02] transition">
@@ -497,15 +461,12 @@
       </button>
 
       <div id="log-panel" class="hidden border-t border-ink/10 px-5 sm:px-6 py-4">
-        <div id="log-list" class="space-y-3">
-          <!-- Renderizado dinámico -->
-        </div>
+        <div id="log-list" class="space-y-3"></div>
       </div>
     </section>
 
   </main>
 
-  <!-- 4. BOTÓN FLOTANTE (+ Sumar aporte) -->
   <button id="fab-add" type="button"
     class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-ink text-paper shadow-xl hover:bg-ink/90 active:scale-95 transition-all duration-300">
     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
@@ -514,7 +475,6 @@
     <span class="text-sm font-medium tracking-wide">Sumar aporte</span>
   </button>
 
-  <!-- BOTTOM SHEET: Registrar Aporte -->
   <div id="sheet-modal" class="fixed inset-0 z-50 hidden">
     <div id="sheet-backdrop" class="sheet-backdrop fixed inset-0 bg-ink/40 backdrop-blur-[2px] opacity-0"></div>
     <div id="sheet-panel" class="sheet-panel fixed bottom-0 left-0 right-0 max-w-lg mx-auto bg-[#FCF9F3] rounded-t-[28px] p-6 pb-8 shadow-2xl border-t border-ink/10 translate-y-full">
@@ -528,7 +488,6 @@
       </div>
 
       <form id="form-aporte" class="space-y-4">
-        <!-- Meta -->
         <div>
           <label class="block text-[11px] font-mono uppercase tracking-widest text-muted mb-2">Meta</label>
           <div class="grid grid-cols-3 gap-2">
@@ -547,7 +506,6 @@
           </div>
         </div>
 
-        <!-- Quién aporta -->
         <div>
           <label class="block text-[11px] font-mono uppercase tracking-widest text-muted mb-2">Quién aporta</label>
           <div class="grid grid-cols-2 gap-2">
@@ -562,7 +520,6 @@
           </div>
         </div>
 
-        <!-- Monto y Moneda -->
         <div class="grid grid-cols-3 gap-2">
           <div class="col-span-2">
             <label for="input-monto" class="block text-[11px] font-mono uppercase tracking-widest text-muted mb-1.5">Monto</label>
@@ -579,7 +536,6 @@
           </div>
         </div>
 
-        <!-- Nota breve -->
         <div>
           <label for="input-nota" class="block text-[11px] font-mono uppercase tracking-widest text-muted mb-1.5">Nota breve (opcional)</label>
           <input id="input-nota" name="nota" type="text" maxlength="80" placeholder="Ej: Ahorro de diciembre, aguinaldo..."
@@ -594,20 +550,12 @@
     </div>
   </div>
 
-  <!-- Toast sutil -->
   <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-ink text-paper text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-all duration-300"></div>
 
   <script>
-    // =========================================================
-    // CONFIGURACIÓN GOOGLE SHEETS (APPS SCRIPT)
-    // =========================================================
     const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxgONNBpS89xSnBz7jheId64K0mp4TU9_LpIDOvRSKyG303Ux1a_8q5sf8itJaI9UN1/exec";
 
-    const DEFAULT_TARGETS_USD = {
-      Viajar: 4500,
-      Auto: 12000,
-      Mudanza: 3500
-    };
+    const DEFAULT_TARGETS_USD = { Viajar: 4500, Auto: 12000, Mudanza: 3500 };
 
     const DEMO_ENTRIES = [
       { id: "demo-1", fecha: "2026-12-10", meta: "Viajar", quien: "Juan", monto: 450, moneda: "USD", nota: "Ahorro mensual" },
@@ -625,9 +573,6 @@
       prevTotalDisplayed: 0
     };
 
-    // =========================================================
-    // UTILIDADES DE FORMATO Y CONVERSIÓN
-    // =========================================================
     function toUSD(monto, moneda) {
       const val = Number(monto) || 0;
       return moneda === "ARS" ? val / state.usdRate : val;
@@ -637,9 +582,8 @@
       return state.currency === "ARS" ? usdVal * state.usdRate : usdVal;
     }
 
-    function formatMoney(amount, currency = state.currency) {
-      const rounded = Math.round(amount);
-      return "$" + rounded.toLocaleString("es-AR");
+    function formatMoney(amount) {
+      return "$" + Math.round(amount).toLocaleString("es-AR");
     }
 
     function normalizeMeta(raw) {
@@ -681,9 +625,6 @@
       );
     }
 
-    // =========================================================
-    // CONEXIÓN CON GOOGLE SHEETS
-    // =========================================================
     async function fetchEntries() {
       const icon = document.getElementById("refresh-icon");
       icon.classList.add("animate-spin");
@@ -725,7 +666,6 @@
     }
 
     async function saveEntry(entry) {
-      // Actualización optimista inmediata
       const prevGlobalPct = computeTotals().globalPct;
       state.entries.push(entry);
       localStorage.setItem("ns_entries_cache", JSON.stringify(state.entries));
@@ -742,7 +682,6 @@
 
       setSyncUI("Guardando...", "loading");
       try {
-        // text/plain evita el preflight CORS en Google Apps Script y envía JSON puro a e.postData.contents
         const res = await fetch(SHEET_WEBAPP_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -758,9 +697,6 @@
       }
     }
 
-    // =========================================================
-    // CÁLCULOS Y RENDERIZADO
-    // =========================================================
     function computeTotals() {
       const byMetaUSD = { Viajar: 0, Auto: 0, Mudanza: 0 };
       state.entries.forEach(e => {
@@ -779,8 +715,7 @@
       function tick(now) {
         const p = Math.min(1, (now - start) / duration);
         const eased = 1 - Math.pow(1 - p, 3);
-        const current = fromVal + (toVal - fromVal) * eased;
-        el.textContent = formatMoney(current);
+        el.textContent = formatMoney(fromVal + (toVal - fromVal) * eased);
         if (p < 1) requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
@@ -789,7 +724,6 @@
     function renderAll() {
       const { byMetaUSD, totalUSD, targetTotalUSD, globalPct } = computeTotals();
 
-      // Botones de moneda
       document.querySelectorAll(".currency-btn").forEach(btn => {
         const active = btn.dataset.currency === state.currency;
         btn.className = "currency-btn px-3 py-1 rounded-full text-[11px] font-mono font-semibold transition " +
@@ -797,7 +731,6 @@
       });
       document.getElementById("rate-label").textContent = state.usdRate.toLocaleString("es-AR");
 
-      // Header total
       const displayTotal = fromUSD(totalUSD);
       animateCountUp(document.getElementById("total-amount"), state.prevTotalDisplayed, displayTotal);
       state.prevTotalDisplayed = displayTotal;
@@ -808,7 +741,6 @@
       document.getElementById("global-bar").style.width = `${globalPct}%`;
       document.getElementById("emotional-quote").textContent = getMotivationalQuote(globalPct);
 
-      // Renderizar cada meta
       ["Viajar", "Auto", "Mudanza"].forEach(meta => {
         const savedUSD = byMetaUSD[meta];
         const targetUSD = state.targets[meta];
@@ -821,29 +753,25 @@
           ? `Faltan ${formatMoney(fromUSD(remUSD))}`
           : "¡Meta alcanzada!";
 
-        // Próximo hito de 10%
         const nextStepPct = Math.min(100, (Math.floor(pct / 10) + 1) * 10);
         const neededForNextUSD = Math.max(0, (targetUSD * (nextStepPct / 100)) - savedUSD);
         document.getElementById(`milestone-${meta}`).textContent = pct >= 100
           ? "Objetivo completo"
           : `Faltan ${formatMoney(fromUSD(neededForNextUSD))} para el ${nextStepPct}%`;
 
-        // Indicadores no convencionales
         if (meta === "Viajar") {
           document.getElementById("bar-Viajar").style.width = `${pct}%`;
           document.getElementById("plane-Viajar").style.left = `${pct}%`;
         } else if (meta === "Auto") {
           const circumference = 207.35;
-          const offset = circumference - (pct / 100) * circumference;
-          document.getElementById("ring-Auto").style.strokeDashoffset = offset;
+          document.getElementById("ring-Auto").style.strokeDashoffset = circumference - (pct / 100) * circumference;
         } else if (meta === "Mudanza") {
           const plan = document.getElementById("plan-Mudanza");
           plan.innerHTML = "";
           const filledBlocks = Math.round(pct / 10);
           for (let i = 0; i < 10; i++) {
             const cell = document.createElement("div");
-            cell.className = "rounded-[2px] transition-all duration-700 " +
-              (i < filledBlocks ? "bg-ink" : "bg-ink/10");
+            cell.className = "rounded-[2px] transition-all duration-700 " + (i < filledBlocks ? "bg-ink" : "bg-ink/10");
             plan.appendChild(cell);
           }
         }
@@ -876,7 +804,7 @@
               ${e.nota ? `<p class="text-xs text-muted truncate">${escapeHtml(e.nota)}</p>` : ""}
             </div>
             <div class="text-right shrink-0">
-              <span class="font-mono text-sm font-semibold text-ink tabular-nums">+${formatMoney(e.monto, e.moneda)}</span>
+              <span class="font-mono text-sm font-semibold text-ink tabular-nums">+${formatMoney(e.monto)}</span>
               <span class="block font-mono text-[10px] text-muted">${e.moneda}</span>
             </div>
           </div>
@@ -888,12 +816,8 @@
       return String(str).replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
     }
 
-    // =========================================================
-    // EDITAR METAS Y TIPO DE CAMBIO
-    // =========================================================
     window.openTargetModal = function(meta) {
-      const current = state.targets[meta];
-      const input = prompt(`Objetivo para ${meta} (en USD):`, current);
+      const input = prompt(`Objetivo para ${meta} (en USD):`, state.targets[meta]);
       if (input === null) return;
       const num = Number(input);
       if (!isNaN(num) && num > 0) {
@@ -916,9 +840,6 @@
       }
     });
 
-    // =========================================================
-    // BOTTOM SHEET & FORMULARIO
-    // =========================================================
     const sheetModal = document.getElementById("sheet-modal");
     const sheetBackdrop = document.getElementById("sheet-backdrop");
     const sheetPanel = document.getElementById("sheet-panel");
@@ -963,9 +884,6 @@
       await saveEntry(entry);
     });
 
-    // =========================================================
-    // CONTROLES UI (MONEDA, BITÁCORA, VER COLLAGE, REFRESH)
-    // =========================================================
     document.querySelectorAll(".currency-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         state.currency = btn.dataset.currency;
@@ -975,10 +893,8 @@
     });
 
     document.getElementById("btn-toggle-log").addEventListener("click", () => {
-      const panel = document.getElementById("log-panel");
-      const chev = document.getElementById("log-chevron");
-      panel.classList.toggle("hidden");
-      chev.classList.toggle("rotate-180");
+      document.getElementById("log-panel").classList.toggle("hidden");
+      document.getElementById("log-chevron").classList.toggle("rotate-180");
     });
 
     document.getElementById("btn-toggle-collage").addEventListener("click", () => {
@@ -988,9 +904,6 @@
 
     document.getElementById("btn-refresh").addEventListener("click", fetchEntries);
 
-    // =========================================================
-    // COLLAGE: INDEXEDDB + DRAG & DROP + PARALLAX SUAVE
-    // =========================================================
     const DB_NAME = "nuestros_suenos_photos";
     const STORE_NAME = "photos";
 
@@ -1011,14 +924,10 @@
         for (let i = 1; i <= 7; i++) {
           const req = store.get(`photo-${i}`);
           req.onsuccess = () => {
-            if (req.result) {
-              document.getElementById(`photo-${i}`).src = req.result;
-            }
+            if (req.result) document.getElementById(`photo-${i}`).src = req.result;
           };
         }
-      } catch (e) {
-        console.warn("IndexedDB no disponible:", e);
-      }
+      } catch (e) {}
     }
 
     function compressImage(file) {
@@ -1056,7 +965,6 @@
     }
 
     document.getElementById("photo-uploader").addEventListener("change", (e) => handleFiles(e.target.files));
-
     window.addEventListener("dragover", (e) => { e.preventDefault(); document.body.classList.add("drag-over"); });
     window.addEventListener("dragleave", (e) => { if (e.relatedTarget === null) document.body.classList.remove("drag-over"); });
     window.addEventListener("drop", (e) => {
@@ -1065,11 +973,8 @@
       handleFiles(e.dataTransfer.files);
     });
 
-    // Parallax sutil con puntero y scroll
     const polaroids = Array.from(document.querySelectorAll(".polaroid"));
-    const baseTransforms = polaroids.map(el => getComputedStyle(el).transform);
     let targetX = 0, targetY = 0, curX = 0, curY = 0;
-
     window.addEventListener("pointermove", (e) => {
       targetX = (e.clientX / window.innerWidth - 0.5) * 24;
       targetY = (e.clientY / window.innerHeight - 0.5) * 24;
@@ -1086,9 +991,6 @@
       requestAnimationFrame(animateParallax);
     }
 
-    // =========================================================
-    // CELEBRACIÓN ORGÁNICA EN CANVAS (PARTÍCULAS CÁLIDAS)
-    // =========================================================
     const cCanvas = document.getElementById("celebration-canvas");
     const cCtx = cCanvas.getContext("2d");
     let particles = [];
@@ -1162,9 +1064,6 @@
       }
     }
 
-    // =========================================================
-    // INICIALIZACIÓN
-    // =========================================================
     loadStoredPhotos();
     animateParallax();
     fetchEntries();
